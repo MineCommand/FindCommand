@@ -3,31 +3,30 @@ package com.example;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.block.entity.CommandBlockBlockEntity;
-import net.minecraft.command.argument.BlockPosArgumentType;
-import net.minecraft.server.command.CommandManager;
-import net.minecraft.server.command.ServerCommandSource;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
-import net.minecraft.util.math.BlockPos;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.CommandBlockEntity;
 
 public class ExampleMod implements ModInitializer {
     @Override
     public void onInitialize() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
-            dispatcher.register(CommandManager.literal("findcommand")
-                .requires(source -> source.hasPermissionLevel(2))
-                .then(CommandManager.argument("from", BlockPosArgumentType.blockPos())
-                .then(CommandManager.argument("to", BlockPosArgumentType.blockPos())
-                .then(CommandManager.argument("text", StringArgumentType.greedyString())
+            dispatcher.register(Commands.literal("findcommand")
+                .requires(source -> source.hasPermission(2))
+                .then(Commands.argument("from", BlockPosArgument.blockPos())
+                .then(Commands.argument("to", BlockPosArgument.blockPos())
+                .then(Commands.argument("text", StringArgumentType.greedyString())
                 .executes(ctx -> {
-                    ServerCommandSource source = ctx.getSource();
-                    ServerWorld world = source.getWorld();
+                    CommandSourceStack source = ctx.getSource();
+                    ServerLevel world = source.getLevel();
 
-                    BlockPos pos1 = BlockPosArgumentType.getLoadedBlockPos(ctx, "from");
-                    BlockPos pos2 = BlockPosArgumentType.getLoadedBlockPos(ctx, "to");
+                    BlockPos pos1 = BlockPosArgument.getLoadedBlockPos(ctx, "from");
+                    BlockPos pos2 = BlockPosArgument.getLoadedBlockPos(ctx, "to");
                     String query = StringArgumentType.getString(ctx, "text").toLowerCase();
 
                     int minX = Math.min(pos1.getX(), pos2.getX());
@@ -39,11 +38,11 @@ public class ExampleMod implements ModInitializer {
 
                     long count = (long) (maxX - minX + 1) * (maxY - minY + 1) * (maxZ - minZ + 1);
                     if (count > 1000000) {
-                        source.sendError(Text.literal("Слишком большая область: " + count + " блоков (макс. 1 000 000)."));
+                        source.sendFailure(Component.literal("Слишком большая область: " + count + " блоков (макс. 1 000 000)."));
                         return 0;
                     }
 
-                    source.sendMessage(Text.literal("Поиск \"" + query + "\" среди " + count + " блоков...").formatted(Formatting.GRAY));
+                    source.sendSystemMessage(Component.literal("Поиск \"" + query + "\" среди " + count + " блоков..."));
 
                     int found = 0;
                     for (int x = minX; x <= maxX; x++) {
@@ -51,18 +50,18 @@ public class ExampleMod implements ModInitializer {
                             for (int z = minZ; z <= maxZ; z++) {
                                 BlockPos p = new BlockPos(x, y, z);
                                 BlockEntity be = world.getBlockEntity(p);
-                                if (be instanceof CommandBlockBlockEntity cb) {
-                                    String cmd = cb.getCommandExecutor().getCommand();
+                                if (be instanceof CommandBlockEntity cb) {
+                                    String cmd = cb.getCommandBlock().getCommand();
                                     if (cmd.toLowerCase().contains(query)) {
                                         found++;
-                                        source.sendMessage(Text.literal("§6[" + x + ", " + y + ", " + z + "] §f" + cmd));
+                                        source.sendSystemMessage(Component.literal("§6[" + x + ", " + y + ", " + z + "] §f" + cmd));
                                     }
                                 }
                             }
                         }
                     }
 
-                    source.sendMessage(Text.literal("Найдено совпадений: " + found).formatted(Formatting.GREEN));
+                    source.sendSystemMessage(Component.literal("§aНайдено совпадений: " + found));
                     return found;
                 })))));
         });
