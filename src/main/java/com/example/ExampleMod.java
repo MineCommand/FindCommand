@@ -17,7 +17,6 @@ public class ExampleMod implements ModInitializer {
     public void onInitialize() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(Commands.literal("findcommand")
-                .requires(source -> source.hasPermission(2))
                 .then(Commands.argument("from", BlockPosArgument.blockPos())
                 .then(Commands.argument("to", BlockPosArgument.blockPos())
                 .then(Commands.argument("text", StringArgumentType.greedyString())
