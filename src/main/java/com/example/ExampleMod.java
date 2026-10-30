@@ -50,7 +50,7 @@ public class ExampleMod implements ModInitializer {
                         return 0;
                     }
 
-                    // 1. Сообщение «Поиск... »
+                    // 1. Поиск... (aqua, подчёркнуты координаты и искомый текст)
                     String coordsRange = minX + " " + minY + " " + minZ + " ~ " + maxX + " " + maxY + " " + maxZ;
                     source.sendSystemMessage(Component.literal("§bПоиск в координатах §n" + coordsRange + "§r§b со значением §n" + rawQuery + "§r§b..."));
 
@@ -71,19 +71,19 @@ public class ExampleMod implements ModInitializer {
                         }
                     }
 
-                    // 3. Сообщение «Совпало...» до списка блоков
+                    // 3. Совпало: [число] (aqua, число подчёркнуто)
                     source.sendSystemMessage(Component.literal("§bСовпало: §n" + matches.size() + "§r§b"));
 
-                    // 4. Вывод каждого блока с лаймовыми координатами и обрезанной строкой
+                    // 4. Список блоков
                     for (FoundBlock block : matches) {
                         String snippet = makeSnippet(block.command(), lowerQuery);
                         String tpCmd = "/tp @s " + block.x() + " " + block.y() + " " + block.z();
 
                         MutableComponent line = Component.empty();
 
-                        // Лаймовые координаты с кликом
+                        // Лаймовые координаты с кликабельным вводом /tp в чат
                         MutableComponent coordText = Component.literal("§a[" + block.x() + " " + block.y() + " " + block.z() + "]")
-                            .withStyle(style -> style.withClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, tpCmd)));
+                            .withStyle(style -> style.withClickEvent(new ClickEvent.SuggestCommand(tpCmd)));
 
                         line.append(coordText);
                         line.append(Component.literal(" §f" + snippet));
@@ -113,7 +113,7 @@ public class ExampleMod implements ModInitializer {
             prefix = fullCommand.substring(0, idx);
         }
 
-        // Само найденное значение из исходной команды
+        // Само найденное значение
         String matched = fullCommand.substring(idx, matchEnd);
 
         // 5 символов ПОСЛЕ
