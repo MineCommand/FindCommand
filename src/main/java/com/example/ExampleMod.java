@@ -50,7 +50,7 @@ public class ExampleMod implements ModInitializer {
                         return 0;
                     }
 
-                    // 1. Сообщение «Поиск...»
+                    // 1. Сообщение «Поиск... »
                     String coordsRange = minX + " " + minY + " " + minZ + " ~ " + maxX + " " + maxY + " " + maxZ;
                     source.sendSystemMessage(Component.literal("§bПоиск в координатах §n" + coordsRange + "§r§b со значением §n" + rawQuery + "§r§b..."));
 
