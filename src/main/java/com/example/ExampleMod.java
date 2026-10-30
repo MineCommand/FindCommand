@@ -7,12 +7,20 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.CommandBlockEntity;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class ExampleMod implements ModInitializer {
+
+    private record FoundBlock(int x, int y, int z, String command) {}
+
     @Override
     public void onInitialize() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
@@ -26,7 +34,8 @@ public class ExampleMod implements ModInitializer {
 
                     BlockPos pos1 = BlockPosArgument.getLoadedBlockPos(ctx, "from");
                     BlockPos pos2 = BlockPosArgument.getLoadedBlockPos(ctx, "to");
-                    String query = StringArgumentType.getString(ctx, "text").toLowerCase();
+                    String rawQuery = StringArgumentType.getString(ctx, "text");
+                    String lowerQuery = rawQuery.toLowerCase();
 
                     int minX = Math.min(pos1.getX(), pos2.getX());
                     int minY = Math.min(pos1.getY(), pos2.getY());
@@ -37,13 +46,16 @@ public class ExampleMod implements ModInitializer {
 
                     long count = (long) (maxX - minX + 1) * (maxY - minY + 1) * (maxZ - minZ + 1);
                     if (count > 1000000) {
-                        source.sendFailure(Component.literal("Слишком большая область: " + count + " блоков (макс. 1 000 000)."));
+                        source.sendFailure(Component.literal("§cСлишком большая область: " + count + " блоков (макс. 1 000 000)."));
                         return 0;
                     }
 
-                    source.sendSystemMessage(Component.literal("Поиск \"" + query + "\" среди " + count + " блоков..."));
+                    // 1. Сообщение «Поиск...»
+                    String coordsRange = minX + " " + minY + " " + minZ + " ~ " + maxX + " " + maxY + " " + maxZ;
+                    source.sendSystemMessage(Component.literal("§bПоиск в координатах §n" + coordsRange + "§r§b со значением §n" + rawQuery + "§r§b..."));
 
-                    int found = 0;
+                    // 2. Сбор всех совпадений
+                    List<FoundBlock> matches = new ArrayList<>();
                     for (int x = minX; x <= maxX; x++) {
                         for (int y = minY; y <= maxY; y++) {
                             for (int z = minZ; z <= maxZ; z++) {
@@ -51,18 +63,68 @@ public class ExampleMod implements ModInitializer {
                                 BlockEntity be = world.getBlockEntity(p);
                                 if (be instanceof CommandBlockEntity cb) {
                                     String cmd = cb.getCommandBlock().getCommand();
-                                    if (cmd.toLowerCase().contains(query)) {
-                                        found++;
-                                        source.sendSystemMessage(Component.literal("§6[" + x + ", " + y + ", " + z + "] §f" + cmd));
+                                    if (cmd.toLowerCase().contains(lowerQuery)) {
+                                        matches.add(new FoundBlock(x, y, z, cmd));
                                     }
                                 }
                             }
                         }
                     }
 
-                    source.sendSystemMessage(Component.literal("§aНайдено совпадений: " + found));
-                    return found;
+                    // 3. Сообщение «Совпало...» до списка блоков
+                    source.sendSystemMessage(Component.literal("§bСовпало: §n" + matches.size() + "§r§b"));
+
+                    // 4. Вывод каждого блока с лаймовыми координатами и обрезанной строкой
+                    for (FoundBlock block : matches) {
+                        String snippet = makeSnippet(block.command(), lowerQuery);
+                        String tpCmd = "/tp @s " + block.x() + " " + block.y() + " " + block.z();
+
+                        MutableComponent line = Component.empty();
+
+                        // Лаймовые координаты с кликом
+                        MutableComponent coordText = Component.literal("§a[" + block.x() + " " + block.y() + " " + block.z() + "]")
+                            .withStyle(style -> style.withClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, tpCmd)));
+
+                        line.append(coordText);
+                        line.append(Component.literal(" §f" + snippet));
+
+                        source.sendSystemMessage(line);
+                    }
+
+                    return matches.size();
                 })))));
         });
+    }
+
+    private static String makeSnippet(String fullCommand, String lowerQuery) {
+        String lowerCmd = fullCommand.toLowerCase();
+        int idx = lowerCmd.indexOf(lowerQuery);
+        if (idx == -1) {
+            return fullCommand;
+        }
+
+        int matchEnd = idx + lowerQuery.length();
+
+        // 5 символов ДО
+        String prefix;
+        if (idx > 5) {
+            prefix = "..." + fullCommand.substring(idx - 5, idx);
+        } else {
+            prefix = fullCommand.substring(0, idx);
+        }
+
+        // Само найденное значение из исходной команды
+        String matched = fullCommand.substring(idx, matchEnd);
+
+        // 5 символов ПОСЛЕ
+        String suffix;
+        int remainingAfter = fullCommand.length() - matchEnd;
+        if (remainingAfter > 5) {
+            suffix = fullCommand.substring(matchEnd, matchEnd + 5) + "...";
+        } else {
+            suffix = fullCommand.substring(matchEnd);
+        }
+
+        return prefix + matched + suffix;
     }
 }
