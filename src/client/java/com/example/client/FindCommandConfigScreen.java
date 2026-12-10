@@ -2,7 +2,6 @@ package com.example.client;
 
 import com.example.FindCommandConfig;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -30,76 +29,83 @@ public class FindCommandConfigScreen extends Screen {
         int btnHeight = 20;
         int leftX = this.width / 2 - btnWidth - 5;
         int rightX = this.width / 2 + 5;
-        int startY = 42;
+        int startY = 44;
         int stepY = 25;
 
-        this.addRenderableWidget(new IntSlider(
+        Button titleBanner = Button.builder(this.title, btn -> {})
+            .bounds(leftX, 14, btnWidth * 2 + 10, btnHeight)
+            .build();
+        titleBanner.active = false;
+        this.addRenderableWidget(titleBanner);
+
+        IntSlider prefixSlider = new IntSlider(
             leftX, startY, btnWidth, btnHeight,
             "findcommand.config.prefix_chars", 0, 50, cfg.prefixChars,
             val -> cfg.prefixChars = val
-        ));
+        );
+        this.addRenderableWidget(prefixSlider);
 
-        this.addRenderableWidget(new IntSlider(
+        IntSlider suffixSlider = new IntSlider(
             rightX, startY, btnWidth, btnHeight,
             "findcommand.config.suffix_chars", 0, 50, cfg.suffixChars,
             val -> cfg.suffixChars = val
-        ));
-
-        this.addRenderableWidget(
-            Button.builder(makeColorLabel("findcommand.config.header_color", cfg.getHeaderFormatting()), btn -> {
-                ChatFormatting next = nextColor(cfg.getHeaderFormatting());
-                cfg.headerColor = next.name();
-                btn.setMessage(makeColorLabel("findcommand.config.header_color", next));
-            }).bounds(leftX, startY + stepY, btnWidth, btnHeight).build()
         );
+        this.addRenderableWidget(suffixSlider);
 
-        this.addRenderableWidget(
-            Button.builder(makeColorLabel("findcommand.config.coord_color", cfg.getCoordFormatting()), btn -> {
-                ChatFormatting next = nextColor(cfg.getCoordFormatting());
-                cfg.coordColor = next.name();
-                btn.setMessage(makeColorLabel("findcommand.config.coord_color", next));
-            }).bounds(rightX, startY + stepY, btnWidth, btnHeight).build()
-        );
+        Button headerBtn = Button.builder(makeColorLabel("findcommand.config.header_color", cfg.getHeaderFormatting()), btn -> {
+            ChatFormatting next = nextColor(cfg.getHeaderFormatting());
+            cfg.headerColor = next.name();
+            btn.setMessage(makeColorLabel("findcommand.config.header_color", next));
+        }).bounds(leftX, startY + stepY, btnWidth, btnHeight).build();
+        this.addRenderableWidget(headerBtn);
 
-        this.addRenderableWidget(
-            Button.builder(makeColorLabel("findcommand.config.match_color", cfg.getMatchFormatting()), btn -> {
-                ChatFormatting next = nextColor(cfg.getMatchFormatting());
-                cfg.matchColor = next.name();
-                btn.setMessage(makeColorLabel("findcommand.config.match_color", next));
-            }).bounds(leftX, startY + stepY * 2, btnWidth, btnHeight).build()
-        );
+        Button coordBtn = Button.builder(makeColorLabel("findcommand.config.coord_color", cfg.getCoordFormatting()), btn -> {
+            ChatFormatting next = nextColor(cfg.getCoordFormatting());
+            cfg.coordColor = next.name();
+            btn.setMessage(makeColorLabel("findcommand.config.coord_color", next));
+        }).bounds(rightX, startY + stepY, btnWidth, btnHeight).build();
+        this.addRenderableWidget(coordBtn);
 
-        this.addRenderableWidget(
-            Button.builder(makeColorLabel("findcommand.config.snippet_color", cfg.getSnippetFormatting()), btn -> {
-                ChatFormatting next = nextColor(cfg.getSnippetFormatting());
-                cfg.snippetColor = next.name();
-                btn.setMessage(makeColorLabel("findcommand.config.snippet_color", next));
-            }).bounds(rightX, startY + stepY * 2, btnWidth, btnHeight).build()
-        );
+        Button matchBtn = Button.builder(makeColorLabel("findcommand.config.match_color", cfg.getMatchFormatting()), btn -> {
+            ChatFormatting next = nextColor(cfg.getMatchFormatting());
+            cfg.matchColor = next.name();
+            btn.setMessage(makeColorLabel("findcommand.config.match_color", next));
+        }).bounds(leftX, startY + stepY * 2, btnWidth, btnHeight).build();
+        this.addRenderableWidget(matchBtn);
 
-        this.addRenderableWidget(
-            Button.builder(makeBoolLabel("findcommand.config.case_sensitive", cfg.caseSensitive), btn -> {
-                cfg.caseSensitive = !cfg.caseSensitive;
-                btn.setMessage(makeBoolLabel("findcommand.config.case_sensitive", cfg.caseSensitive));
-            }).bounds(leftX, startY + stepY * 3, btnWidth, btnHeight).build()
-        );
+        Button snippetBtn = Button.builder(makeColorLabel("findcommand.config.snippet_color", cfg.getSnippetFormatting()), btn -> {
+            ChatFormatting next = nextColor(cfg.getSnippetFormatting());
+            cfg.snippetColor = next.name();
+            btn.setMessage(makeColorLabel("findcommand.config.snippet_color", next));
+        }).bounds(rightX, startY + stepY * 2, btnWidth, btnHeight).build();
+        this.addRenderableWidget(snippetBtn);
+
+        Button caseBtn = Button.builder(makeBoolLabel("findcommand.config.case_sensitive", cfg.caseSensitive), btn -> {
+            cfg.caseSensitive = !cfg.caseSensitive;
+            btn.setMessage(makeBoolLabel("findcommand.config.case_sensitive", cfg.caseSensitive));
+        }).bounds(leftX, startY + stepY * 3, btnWidth, btnHeight).build();
+        this.addRenderableWidget(caseBtn);
 
         if (!FindCommandConfig.MAX_BLOCK_PRESETS.contains(cfg.maxBlocks)) {
             cfg.maxBlocks = 50_000_000;
         }
-        this.addRenderableWidget(
-            Button.builder(makeMaxBlocksLabel(cfg.maxBlocks), btn -> {
-                cfg.maxBlocks = nextMaxBlocks(cfg.maxBlocks);
-                btn.setMessage(makeMaxBlocksLabel(cfg.maxBlocks));
-            }).bounds(rightX, startY + stepY * 3, btnWidth, btnHeight).build()
-        );
+        Button maxBlocksBtn = Button.builder(makeMaxBlocksLabel(cfg.maxBlocks), btn -> {
+            cfg.maxBlocks = nextMaxBlocks(cfg.maxBlocks);
+            btn.setMessage(makeMaxBlocksLabel(cfg.maxBlocks));
+        }).bounds(rightX, startY + stepY * 3, btnWidth, btnHeight).build();
+        this.addRenderableWidget(maxBlocksBtn);
 
         this.addRenderableWidget(
             Button.builder(Component.translatable("findcommand.config.reset"), btn -> {
                 cfg.resetToDefaults();
-                if (this.minecraft != null) {
-                    this.minecraft.setScreen(new FindCommandConfigScreen(this.parent));
-                }
+                prefixSlider.setIntValue(cfg.prefixChars);
+                suffixSlider.setIntValue(cfg.suffixChars);
+                headerBtn.setMessage(makeColorLabel("findcommand.config.header_color", cfg.getHeaderFormatting()));
+                coordBtn.setMessage(makeColorLabel("findcommand.config.coord_color", cfg.getCoordFormatting()));
+                matchBtn.setMessage(makeColorLabel("findcommand.config.match_color", cfg.getMatchFormatting()));
+                snippetBtn.setMessage(makeColorLabel("findcommand.config.snippet_color", cfg.getSnippetFormatting()));
+                caseBtn.setMessage(makeBoolLabel("findcommand.config.case_sensitive", cfg.caseSensitive));
+                maxBlocksBtn.setMessage(makeMaxBlocksLabel(cfg.maxBlocks));
             }).bounds(leftX, this.height - 28, btnWidth, btnHeight).build()
         );
 
@@ -145,15 +151,7 @@ public class FindCommandConfigScreen extends Screen {
     @Override
     public void onClose() {
         FindCommandConfig.save();
-        if (this.minecraft != null) {
-            this.minecraft.setScreen(this.parent);
-        }
-    }
-
-    @Override
-    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float delta) {
-        super.render(guiGraphics, mouseX, mouseY, delta);
-        guiGraphics.drawCenteredString(this.font, this.title, this.width / 2, 16, 0xFFFFFFFF);
+        super.onClose();
     }
 
     private static class IntSlider extends AbstractSliderButton {
@@ -168,6 +166,11 @@ public class FindCommandConfigScreen extends Screen {
             this.min = min;
             this.max = max;
             this.onChange = onChange;
+            updateMessage();
+        }
+
+        public void setIntValue(int val) {
+            this.value = (double) (val - min) / (max - min);
             updateMessage();
         }
 
