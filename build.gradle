@@ -84,5 +84,3 @@ publishing {
 tasks.withType(AbstractArchiveTask).configureEach {
 	exclude("com/terraformersmc/**")
 }
-	clientCompileOnly sourceSets.modmenuStub.output
-}
