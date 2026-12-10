@@ -1,16 +1,13 @@
 {
 	"schemaVersion": 1,
 	"id": "findcommand",
-	"version": "2.0.0",
+	"version": "1.0.0",
 	"name": "FindCommand",
-	"description": "Search text inside command blocks in a massive area. Usage: /findcommand <from> <to> <text...> or /findcommand pos1 | pos2 | search <text...>",
+	"description": "Search text inside command blocks across massive areas with clickable teleport coordinates.\n\nCommands:\n/findcommand pos1 | pos2 | search <text>\n/findcommand <from> <to> <text>",
 	"authors": [
-		"MineXonTM"
+		"MineCommand"
 	],
-	"contact": {
-		"sources": "https://github.com/MineCommand/FindCommand"
-	},
-	"license": "MIT",
+	"license": "All-Rights-Reserved",
 	"icon": "assets/modid/icon.png",
 	"environment": "client",
 	"entrypoints": {
