@@ -1,0 +1,19 @@
+{
+  "findcommand.config.title": "FindCommand 设置",
+  "findcommand.config.prefix_chars": "前导字符数: %s",
+  "findcommand.config.suffix_chars": "后缀字符数: %s",
+  "findcommand.config.header_color": "标题颜色",
+  "findcommand.config.coord_color": "坐标颜色",
+  "findcommand.config.match_color": "匹配高亮",
+  "findcommand.config.snippet_color": "文本颜色",
+  "findcommand.config.case_sensitive": "区分大小写",
+  "findcommand.config.max_blocks": "最大范围",
+  "findcommand.config.unlimited": "无限制",
+  "findcommand.config.reset": "恢复默认",
+  "findcommand.msg.too_large": "选区过大: %s 个方块 (上限: %s)。请在 ModMenu 中调高上限！",
+  "findcommand.msg.searching": "正在 %s 范围内搜索 %s...",
+  "findcommand.msg.matched": "找到匹配项: %s",
+  "findcommand.msg.pos1_set": "已设置点 1: [%s %s %s]",
+  "findcommand.msg.pos2_set": "已设置点 2: [%s %s %s]",
+  "findcommand.msg.pos_not_set": "请先使用 /findcommand pos1 和 /findcommand pos2 设置两个点！"
+}
