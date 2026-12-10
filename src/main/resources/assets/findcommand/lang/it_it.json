@@ -1,0 +1,19 @@
+{
+  "findcommand.config.title": "Impostazioni FindCommand",
+  "findcommand.config.prefix_chars": "Caratt. prima: %s",
+  "findcommand.config.suffix_chars": "Caratt. dopo: %s",
+  "findcommand.config.header_color": "Intestaz.",
+  "findcommand.config.coord_color": "Coords",
+  "findcommand.config.match_color": "Risultato",
+  "findcommand.config.snippet_color": "Testo",
+  "findcommand.config.case_sensitive": "Maiusc/Minusc",
+  "findcommand.config.max_blocks": "Area max",
+  "findcommand.config.unlimited": "Illimitato",
+  "findcommand.config.reset": "Ripristina",
+  "findcommand.msg.too_large": "Area troppo grande: %s blocchi (max: %s). Aumenta il limite in ModMenu!",
+  "findcommand.msg.searching": "Ricerca in %s per %s...",
+  "findcommand.msg.matched": "Trovati: %s",
+  "findcommand.msg.pos1_set": "Posizione 1 impostata su [%s %s %s]",
+  "findcommand.msg.pos2_set": "Posizione 2 impostata su [%s %s %s]",
+  "findcommand.msg.pos_not_set": "Imposta prima entrambe le posizioni con /findcommand pos1 e /findcommand pos2!"
+}
