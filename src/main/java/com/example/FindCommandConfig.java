@@ -34,7 +34,7 @@ public class FindCommandConfig {
         10_000_000,
         50_000_000,
         250_000_000,
-        0 // 0 = Unlimited
+        0
     );
 
     public int prefixChars = 5;
@@ -107,7 +107,11 @@ public class FindCommandConfig {
 
     private static ChatFormatting parseColor(String name, ChatFormatting fallback) {
         if (name == null) return fallback;
-        ChatFormatting fmt = ChatFormatting.getByName(name);
-        return (fmt != null && fmt.isColor()) ? fmt : fallback;
+        for (ChatFormatting fmt : ALLOWED_COLORS) {
+            if (fmt.name().equalsIgnoreCase(name)) {
+                return fmt;
+            }
+        }
+        return fallback;
     }
 }
