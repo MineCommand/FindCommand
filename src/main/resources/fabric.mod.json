@@ -1,9 +1,9 @@
 {
 	"schemaVersion": 1,
 	"id": "findcommand",
-	"version": "1.1.0",
+	"version": "2.0.0",
 	"name": "FindCommand",
-	"description": "Search text inside command blocks in a selected area. Usage: /findcommand <x1> <y1> <z1> <x2> <y2> <z2> <text...>",
+	"description": "Search text inside command blocks in a massive area. Usage: /findcommand <from> <to> <text...> or /findcommand pos1 | pos2 | search <text...>",
 	"authors": [
 		"MineXonTM"
 	],
@@ -19,6 +19,9 @@
 		],
 		"client": [
 			"com.example.client.ExampleModClient"
+		],
+		"modmenu": [
+			"com.example.client.ModMenuIntegration"
 		]
 	},
 	"mixins": [
