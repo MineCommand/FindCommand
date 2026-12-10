@@ -1,10 +1,11 @@
 package com.example;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.context.ParsedCommandNode;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.MessageArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.ClickEvent;
@@ -27,14 +28,17 @@ public class ExampleMod implements ModInitializer {
             dispatcher.register(Commands.literal("findcommand")
                 .then(Commands.argument("from", BlockPosArgument.blockPos())
                 .then(Commands.argument("to", BlockPosArgument.blockPos())
-                .then(Commands.argument("text", StringArgumentType.greedyString())
+                .then(Commands.argument("text", MessageArgument.message())
                 .executes(ctx -> {
                     CommandSourceStack source = ctx.getSource();
                     ServerLevel world = source.getLevel();
 
                     BlockPos pos1 = BlockPosArgument.getLoadedBlockPos(ctx, "from");
                     BlockPos pos2 = BlockPosArgument.getLoadedBlockPos(ctx, "to");
-                    String rawQuery = StringArgumentType.getString(ctx, "text");
+
+                    // Достаём сырой текст без подмены селекторов @a/@s
+                    List<ParsedCommandNode<CommandSourceStack>> nodes = ctx.getNodes();
+                    String rawQuery = nodes.get(nodes.size() - 1).getRange().get(ctx.getInput());
                     String lowerQuery = rawQuery.toLowerCase();
 
                     int minX = Math.min(pos1.getX(), pos2.getX());
