@@ -1,0 +1,19 @@
+{
+  "findcommand.config.title": "FindCommand Einstellungen",
+  "findcommand.config.prefix_chars": "Zeichen davor: %s",
+  "findcommand.config.suffix_chars": "Zeichen danach: %s",
+  "findcommand.config.header_color": "Kopfzeile",
+  "findcommand.config.coord_color": "Koord.",
+  "findcommand.config.match_color": "Treffer",
+  "findcommand.config.snippet_color": "Text",
+  "findcommand.config.case_sensitive": "Groß/Klein",
+  "findcommand.config.max_blocks": "Max. Bereich",
+  "findcommand.config.unlimited": "Unbegrenzt",
+  "findcommand.config.reset": "Zurücksetzen",
+  "findcommand.msg.too_large": "Bereich zu groß: %s Blöcke (Max: %s). Limit in ModMenu erhöhen!",
+  "findcommand.msg.searching": "Suche in %s nach %s...",
+  "findcommand.msg.matched": "Treffer gefunden: %s",
+  "findcommand.msg.pos1_set": "Position 1 gesetzt auf [%s %s %s]",
+  "findcommand.msg.pos2_set": "Position 2 gesetzt auf [%s %s %s]",
+  "findcommand.msg.pos_not_set": "Setze zuerst beide Positionen mit /findcommand pos1 und /findcommand pos2!"
+}
