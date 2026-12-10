@@ -1,0 +1,19 @@
+{
+  "findcommand.config.title": "FindCommand 設定",
+  "findcommand.config.prefix_chars": "前の文字数: %s",
+  "findcommand.config.suffix_chars": "後の文字数: %s",
+  "findcommand.config.header_color": "見出し",
+  "findcommand.config.coord_color": "座標",
+  "findcommand.config.match_color": "一致文字",
+  "findcommand.config.snippet_color": "本文",
+  "findcommand.config.case_sensitive": "大文字小文字",
+  "findcommand.config.max_blocks": "最大範囲",
+  "findcommand.config.unlimited": "無制限",
+  "findcommand.config.reset": "リセット",
+  "findcommand.msg.too_large": "範囲が広すぎます: %s ブロック (最大: %s)。ModMenuで上限を変更できます！",
+  "findcommand.msg.searching": "%s の範囲で %s を検索中...",
+  "findcommand.msg.matched": "一致数: %s",
+  "findcommand.msg.pos1_set": "地点1を設定しました: [%s %s %s]",
+  "findcommand.msg.pos2_set": "地点2を設定しました: [%s %s %s]",
+  "findcommand.msg.pos_not_set": "先に /findcommand pos1 と /findcommand pos2 で2地点を設定してください！"
+}
