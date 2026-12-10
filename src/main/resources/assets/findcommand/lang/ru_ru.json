@@ -1,0 +1,19 @@
+{
+  "findcommand.config.title": "Настройки FindCommand",
+  "findcommand.config.prefix_chars": "Символов ДО: %s",
+  "findcommand.config.suffix_chars": "Символов ПОСЛЕ: %s",
+  "findcommand.config.header_color": "Шапка",
+  "findcommand.config.coord_color": "Коорд.",
+  "findcommand.config.match_color": "Совпад.",
+  "findcommand.config.snippet_color": "Текст",
+  "findcommand.config.case_sensitive": "Регистр",
+  "findcommand.config.max_blocks": "Лимит",
+  "findcommand.config.unlimited": "Без лимита",
+  "findcommand.config.reset": "Сбросить",
+  "findcommand.msg.too_large": "Слишком большая область: %s блоков (макс: %s). Увеличь лимит в ModMenu!",
+  "findcommand.msg.searching": "Поиск в координатах %s со значением %s...",
+  "findcommand.msg.matched": "Совпало: %s",
+  "findcommand.msg.pos1_set": "Первая точка установлена: [%s %s %s]",
+  "findcommand.msg.pos2_set": "Вторая точка установлена: [%s %s %s]",
+  "findcommand.msg.pos_not_set": "Сначала задай обе точки через /findcommand pos1 и /findcommand pos2!"
+}
