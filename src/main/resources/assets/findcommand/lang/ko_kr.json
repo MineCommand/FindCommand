@@ -1,0 +1,19 @@
+{
+  "findcommand.config.title": "FindCommand 설정",
+  "findcommand.config.prefix_chars": "앞 글자 수: %s",
+  "findcommand.config.suffix_chars": "뒤 글자 수: %s",
+  "findcommand.config.header_color": "헤더",
+  "findcommand.config.coord_color": "좌표",
+  "findcommand.config.match_color": "일치 항목",
+  "findcommand.config.snippet_color": "텍스트",
+  "findcommand.config.case_sensitive": "대소문자 구분",
+  "findcommand.config.max_blocks": "최대 범위",
+  "findcommand.config.unlimited": "무제한",
+  "findcommand.config.reset": "초기화",
+  "findcommand.msg.too_large": "범위가 너무 큽니다: %s 블록 (최대: %s). ModMenu에서 제한을 늘리세요!",
+  "findcommand.msg.searching": "%s 범위에서 %s 검색 중...",
+  "findcommand.msg.matched": "일치 결과: %s",
+  "findcommand.msg.pos1_set": "첫 번째 위치 설정됨: [%s %s %s]",
+  "findcommand.msg.pos2_set": "두 번째 위치 설정됨: [%s %s %s]",
+  "findcommand.msg.pos_not_set": "먼저 /findcommand pos1 및 /findcommand pos2 로 두 지점을 설정하세요!"
+}
