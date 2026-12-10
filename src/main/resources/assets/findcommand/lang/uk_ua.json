@@ -1,0 +1,19 @@
+{
+  "findcommand.config.title": "Налаштування FindCommand",
+  "findcommand.config.prefix_chars": "Символів ДО: %s",
+  "findcommand.config.suffix_chars": "Символів ПІСЛЯ: %s",
+  "findcommand.config.header_color": "Шапка",
+  "findcommand.config.coord_color": "Коорд.",
+  "findcommand.config.match_color": "Збіг",
+  "findcommand.config.snippet_color": "Текст",
+  "findcommand.config.case_sensitive": "Регістр",
+  "findcommand.config.max_blocks": "Ліміт",
+  "findcommand.config.unlimited": "Без ліміту",
+  "findcommand.config.reset": "Скинути",
+  "findcommand.msg.too_large": "Занадто велика область: %s блоків (макс: %s). Збільш ліміт у ModMenu!",
+  "findcommand.msg.searching": "Пошук у координатах %s зі значенням %s...",
+  "findcommand.msg.matched": "Збігів: %s",
+  "findcommand.msg.pos1_set": "Першу точку встановлено: [%s %s %s]",
+  "findcommand.msg.pos2_set": "Другу точку встановлено: [%s %s %s]",
+  "findcommand.msg.pos_not_set": "Спочатку встанови обидві точки через /findcommand pos1 та /findcommand pos2!"
+}
